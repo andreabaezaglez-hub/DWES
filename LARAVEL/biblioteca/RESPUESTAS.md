@@ -45,3 +45,24 @@ Añade la columna deleted_at, que almacena la fecha y hora en la que se elimina 
 2. ¿Por qué tiene menos sentido aplicar borrado lógico a géneros?
 
 Porque los géneros son datos de clasificación y referencia. No suelen necesitar un historial de eliminaciones como los socios. Si un género deja de utilizarse, puede ser suficiente con impedir que se siga seleccionando en nuevos registros.
+
+
+Ejercicio 2.3 · Índices
+
+1. ¿Cómo se llama por defecto el índice creado por Laravel?
+
+Laravel genera automáticamente el nombre combinando el nombre de la tabla, las columnas utilizadas y el sufijo _index.
+
+En este ejercicio:
+
+libros_titulo_index
+
+autores_apellidos_nombre_index
+
+2. ¿Qué consultas puede optimizar el índice compuesto de autores?
+
+Puede optimizar consultas que buscan autores por apellidos o por apellidos y nombre conjuntamente, respetando el orden de las columnas del índice.
+
+3. ¿Qué consultas no puede optimizar de forma eficiente?
+
+No está pensado para búsquedas únicamente por nombre, porque nombre es la segunda columna del índice y no se utiliza como primera condición de búsqueda.
