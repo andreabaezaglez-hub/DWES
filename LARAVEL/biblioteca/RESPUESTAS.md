@@ -66,3 +66,17 @@ Puede optimizar consultas que buscan autores por apellidos o por apellidos y nom
 3. ¿Qué consultas no puede optimizar de forma eficiente?
 
 No está pensado para búsquedas únicamente por nombre, porque nombre es la segunda columna del índice y no se utiliza como primera condición de búsqueda.
+
+
+Ejercicio 2.4 · Detección de errores
+
+Error 1:
+Se utiliza `unique` sin paréntesis. Es necesario llamar al método correctamente mediante `unique()` para crear el índice único.
+$table->string('nombre')->unique();
+
+Error 2:
+Se llama a `default()` sin indicar ningún valor. El método necesita recibir un valor predeterminado, por ejemplo `default(0)`.
+$table->integer('aforo')->nullable()->default(0);
+Error 3:
+En el método `down()` se intenta eliminar la tabla `sala`, pero la tabla creada se llama `salas`. Hay que utilizar el mismo nombre. Se puede utilizar `Schema::dropIfExists('salas')` para eliminarla si existe.
+Schema::dropIfExists('salas');
