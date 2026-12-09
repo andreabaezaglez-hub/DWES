@@ -14,3 +14,12 @@ migrate:fresh: elimina todas las tablas de la base de datos y vuelve a ejecutar 
 
 El comando migrate:fresh, porque elimina directamente las tablas de la base de datos 
 en lugar de utilizar los métodos down() de las migraciones.
+
+
+
+Ejercicio 1.4 · Detectar un error en down()
+¿Qué consecuencias puede tener un método down() incorrecto cuando se trabaja en equipo?
+
+Si el método down() tiene un nombre de tabla incorrecto, puede no eliminar la tabla que debería borrar. Laravel puede marcar la migración como revertida aunque la tabla siga existiendo, dejando la base de datos en un estado incoherente.
+
+Esto puede provocar errores al volver a ejecutar la migración, porque la tabla ya existe, y diferencias entre las bases de datos de los miembros del equipo. Por eso es importante comprobar que los métodos up() y down() realizan correctamente las operaciones inversas.
