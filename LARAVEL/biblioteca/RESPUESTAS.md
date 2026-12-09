@@ -23,3 +23,25 @@ Ejercicio 1.4 · Detectar un error en down()
 Si el método down() tiene un nombre de tabla incorrecto, puede no eliminar la tabla que debería borrar. Laravel puede marcar la migración como revertida aunque la tabla siga existiendo, dejando la base de datos en un estado incoherente.
 
 Esto puede provocar errores al volver a ejecutar la migración, porque la tabla ya existe, y diferencias entre las bases de datos de los miembros del equipo. Por eso es importante comprobar que los métodos up() y down() realizan correctamente las operaciones inversas.
+
+
+Ejercicio 2.1 · Tabla libros
+
+1. ¿Por qué isbn es string y no un entero?
+
+Porque el ISBN es un identificador, no un número con el que vayamos a realizar operaciones matemáticas. Además, puede contener ceros iniciales y separadores, por lo que conviene almacenarlo como texto.
+
+2. ¿Por qué precio es decimal y no float?
+
+Porque decimal permite representar cantidades monetarias con precisión fija, evitando los errores de aproximación que pueden producir los números de coma flotante (float).
+
+
+Ejercicio 2.2 · Tabla socios
+
+1. ¿Qué columna añade softDeletes() y por qué tiene sentido en socios?
+
+Añade la columna deleted_at, que almacena la fecha y hora en la que se elimina lógicamente un registro. Tiene sentido en socios porque permite conservar su información y mantener el historial de relaciones o préstamos, aunque ya no estén activos.
+
+2. ¿Por qué tiene menos sentido aplicar borrado lógico a géneros?
+
+Porque los géneros son datos de clasificación y referencia. No suelen necesitar un historial de eliminaciones como los socios. Si un género deja de utilizarse, puede ser suficiente con impedir que se siga seleccionando en nuevos registros.
